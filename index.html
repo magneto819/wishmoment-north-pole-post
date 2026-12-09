@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Write a free, personalized Christmas letter from Santa in English or Chinese. Preview and edit it in your browser.">
+  <title>North Pole Post · A letter from Santa</title>
+  <link rel="icon" href="./assets/postmark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 4.7-1.1L20 7.6a2 2 0 0 0 0-2.8l-.8-.8a2 2 0 0 0-2.8 0L5 15.3 4 20Zm10.2-13.8 3.7 3.7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.3" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5c.9 6.5 3 9 10 10.5-7 1.2-9 3.8-10 10.5C10.8 16 8.8 13.2 2 12c7-1.4 9-4 10-10.5Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="snow" viewBox="0 0 32 32"><path d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4m-8 22 4-4 4 4M5 14l5-1-1-5m14 16-1-5 5-1M9 24l1-5-5-1m22-4-5-1 1-5"/></symbol>
+  </svg>
+  <a class="skip" href="#write" data-t="skip">Skip to letter builder</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img width="38" height="38" src="./assets/postmark.svg" alt=""><span>North Pole Post</span></a>
+      <nav aria-label="Main navigation" data-label="nav">
+        <a href="#write" data-t="navWrite">Write a letter</a>
+        <a href="#questions" data-t="navFaq">FAQ</a>
+        <div class="languages" aria-label="Language" data-label="language" role="group">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          <button type="button" id="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span>
+          <button type="button" id="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow gold"><svg class="icon solid" aria-hidden="true"><use href="#star"/></svg><span data-t="edition">CHRISTMAS LETTER STUDIO</span></p>
+          <h1 id="hero-title"><span data-t="hero1">A letter from</span><br><em data-t="hero2">Santa Claus.</em></h1>
+          <p class="intro" data-t="intro">A wobbly first bike ride. A kindness no one saw. Turn a moment from your child’s year into a Christmas letter from Santa.</p>
+          <div class="hero-actions">
+            <a class="btn red" href="#write"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg><span data-t="write">Write my letter</span></a>
+            <button class="sample-link" id="open-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sample">Read a sample</span></button>
+          </div>
+        </div>
+        <figure class="postcard">
+          <img class="scene" width="900" height="620" src="./assets/north-pole.webp" alt="Santa holding a letter in his winter workshop." data-alt="scene" fetchpriority="high">
+          <figcaption><span data-t="cap">Santa’s writing desk</span><span class="postal-caption" aria-hidden="true"><i></i>NORTH POLE<i></i></span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="write" class="studio" aria-labelledby="write-title">
+      <div class="wrap studio-grid">
+        <div class="studio-intro">
+          <p class="eyebrow rust"><span class="rule"></span><span data-t="stationery">THE WRITING DESK</span></p>
+          <h2 id="write-title" data-t="writeTitle">Make it personal.</h2>
+          <p data-t="writeDesc">Tell Santa one little story about your child. You can change every word of the letter before you keep it.</p>
+          <p class="private"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-t="private">Your details stay in this browser tab.</span></p>
+        </div>
+        <div class="paper">
+          <div class="paper-heading">
+            <div><p class="paper-label" data-t="postOffice">NORTH POLE POST OFFICE</p><h3 id="form-title" data-t="details">Letter details</h3></div>
+            <div class="stamp" aria-hidden="true"><svg class="icon"><use href="#snow"/></svg></div>
+          </div>
+          <form id="letter-form" novalidate autocomplete="off" spellcheck="false" aria-labelledby="form-title">
+            <label class="field" for="child" data-t="name">Child’s nickname</label>
+            <input id="child" type="text" dir="auto" required data-ph="namePh" placeholder="e.g. Robin" aria-describedby="name-error">
+            <p class="error" id="name-error" hidden></p>
+            <label class="field" for="story" data-t="story">One moment to celebrate</label>
+            <textarea id="story" rows="3" dir="auto" required data-ph="storyPh" placeholder="Robin helped a friend learn to tie their shoes." aria-describedby="story-hint story-error"></textarea>
+            <p class="hint" id="story-hint" data-t="hint">10–300 characters. Leave out full names, addresses and school names.</p>
+            <p class="error" id="story-error" hidden></p>
+            <fieldset class="focus-group">
+              <legend><span data-t="focus">A wish to include</span> <span class="optional" data-t="optional">(optional)</span></legend>
+              <div class="chips">
+                <button type="button" data-focus="courage" data-t="courage" aria-pressed="false">Courage</button>
+                <button type="button" data-focus="kindness" data-t="kindness" aria-pressed="false">Kindness</button>
+                <button type="button" data-focus="curiosity" data-t="curiosity" aria-pressed="false">Curiosity</button>
+              </div>
+            </fieldset>
+            <label class="adult"><input type="checkbox" id="adult" required aria-describedby="adult-error"><span data-t="adult">I’m an adult and have permission to use these details.</span></label>
+            <p class="error" id="adult-error" hidden></p>
+            <button type="submit" class="btn green"><span data-t="preview">Preview my letter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </form>
+          <section id="result" hidden aria-labelledby="form-title">
+            <label class="field" for="letter-text" data-t="editLabel">Your letter, ready to edit</label>
+            <textarea id="letter-text" rows="12" dir="auto" autocomplete="off" spellcheck="false"></textarea>
+            <div class="result-actions"><button type="button" class="btn green" id="download" data-t="download">Save letter (.txt)</button><button type="button" class="text-btn" id="edit-details" data-t="back">Edit details</button></div>
+            <p class="hint" id="result-status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="questions wrap" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-t="questions">Questions from parents</h2>
+      <div class="faqs">
+        <details><summary><span data-t="q1">What can I make here?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a1">This free preview creates an editable Christmas letter using a local template. You can save the text. Video and paid orders are not available in this edition.</p></details>
+        <details><summary><span data-t="q2">Where do my child’s details go?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a2">The nickname, story and letter stay in this tab. Refreshing or closing it clears them. Saving a letter puts a text file on your device.</p></details>
+        <details><summary><span data-t="q3">Can I write the letter in Chinese?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a3">Yes. Choose 中文 or EN at the top to change Santa’s wording. Your nickname and story stay exactly as you entered them.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span class="brand"><img width="29" height="29" src="./assets/postmark.svg" alt="">North Pole Post</span><span data-t="foot">A Christmas letter experience by WishMoment</span></div></footer>
+  <dialog id="sample-dialog" aria-labelledby="sample-title">
+    <button type="button" id="close-sample" class="close" aria-label="Close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow rust"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sampleTag">A FICTIONAL SAMPLE</span></p>
+    <h2 id="sample-title" data-t="sampleTitle">A letter for Robin</h2>
+    <div class="sample-text" id="sample-text"></div>
+    <button class="btn red" type="button" id="sample-write"><span data-t="write">Write my letter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </dialog>
+  <noscript><p lang="zh-CN">请启用 JavaScript 以在浏览器内预览祝福台词。</p><p lang="en">Enable JavaScript to preview your letter in this browser.</p></noscript>
+</body>
+</html>
