@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#173e35">
-  <meta name="description" content="Write a free, personalized Christmas letter from Santa in English or Chinese. Preview and edit it in your browser.">
-  <title>North Pole Post · A letter from Santa</title>
+  <meta name="description" content="Write a free Christmas letter in English or Chinese for a friend, partner, child or someone else you love. Edit and save it in your browser.">
+  <title>North Pole Post · Personalized Christmas letters</title>
   <link rel="icon" href="./assets/postmark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=2" type="module"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,8 +44,8 @@
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <p class="eyebrow gold"><svg class="icon solid" aria-hidden="true"><use href="#star"/></svg><span data-t="edition">CHRISTMAS LETTER STUDIO</span></p>
-          <h1 id="hero-title"><span data-t="hero1">A letter from</span><br><em data-t="hero2">Santa Claus.</em></h1>
-          <p class="intro" data-t="intro">A wobbly first bike ride. A kindness no one saw. Turn a moment from your child’s year into a Christmas letter from Santa.</p>
+          <h1 id="hero-title"><span data-t="hero1">Christmas,</span><br><em data-t="hero2">in your words.</em></h1>
+          <p class="intro" data-t="intro">A rainy walk with your partner. A joke only your oldest friend gets. Your child’s first bike ride. Pick a memory and write a Christmas letter around it.</p>
           <div class="hero-actions">
             <a class="btn red" href="#write"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg><span data-t="write">Write my letter</span></a>
             <button class="sample-link" id="open-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sample">Read a sample</span></button>
@@ -62,7 +62,7 @@
         <div class="studio-intro">
           <p class="eyebrow rust"><span class="rule"></span><span data-t="stationery">THE WRITING DESK</span></p>
           <h2 id="write-title" data-t="writeTitle">Make it personal.</h2>
-          <p data-t="writeDesc">Tell Santa one little story about your child. You can change every word of the letter before you keep it.</p>
+          <p data-t="writeDesc">Choose who you’re writing to and share one memory. Children get a letter from Santa. For everyone else, the letter comes from you.</p>
           <p class="private"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-t="private">Your details stay in this browser tab.</span></p>
         </div>
         <div class="paper">
@@ -71,11 +71,19 @@
             <div class="stamp" aria-hidden="true"><svg class="icon"><use href="#snow"/></svg></div>
           </div>
           <form id="letter-form" novalidate autocomplete="off" spellcheck="false" aria-labelledby="form-title">
-            <label class="field" for="child" data-t="name">Child’s nickname</label>
+            <label class="field" for="relationship" data-t="relationship">Who are you writing to?</label>
+            <select id="relationship">
+              <option value="child" data-t="relChild">My child</option>
+              <option value="partner" data-t="relPartner">My partner</option>
+              <option value="friend" data-t="relFriend" selected>A friend</option>
+              <option value="family" data-t="relFamily">A family member</option>
+              <option value="other" data-t="relOther">Someone else</option>
+            </select>
+            <label class="field" id="name-label" for="child" data-t="name">Your friend’s nickname</label>
             <input id="child" type="text" dir="auto" required data-ph="namePh" placeholder="e.g. Robin" aria-describedby="name-error">
             <p class="error" id="name-error" hidden></p>
-            <label class="field" for="story" data-t="story">One moment to celebrate</label>
-            <textarea id="story" rows="3" dir="auto" required data-ph="storyPh" placeholder="Robin helped a friend learn to tie their shoes." aria-describedby="story-hint story-error"></textarea>
+            <label class="field" id="story-label" for="story" data-t="story">A memory from your friendship</label>
+            <textarea id="story" rows="3" dir="auto" required data-ph="storyPh" placeholder="You drove across town with hot soup when I caught a cold." aria-describedby="story-hint story-error"></textarea>
             <p class="hint" id="story-hint" data-t="hint">10–300 characters. Leave out full names, addresses and school names.</p>
             <p class="error" id="story-error" hidden></p>
             <fieldset class="focus-group">
@@ -100,11 +108,11 @@
       </div>
     </section>
     <section class="questions wrap" id="questions" aria-labelledby="faq-title">
-      <h2 id="faq-title" data-t="questions">Questions from parents</h2>
+      <h2 id="faq-title" data-t="questions">About your letter</h2>
       <div class="faqs">
         <details><summary><span data-t="q1">What can I make here?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a1">This free preview creates an editable Christmas letter using a local template. You can save the text. Video and paid orders are not available in this edition.</p></details>
-        <details><summary><span data-t="q2">Where do my child’s details go?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a2">The nickname, story and letter stay in this tab. Refreshing or closing it clears them. Saving a letter puts a text file on your device.</p></details>
-        <details><summary><span data-t="q3">Can I write the letter in Chinese?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a3">Yes. Choose 中文 or EN at the top to change Santa’s wording. Your nickname and story stay exactly as you entered them.</p></details>
+        <details><summary><span data-t="q2">Where do the details I enter go?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a2">The nickname, story and letter stay in this tab. Refreshing or closing it clears them. Saving a letter puts a text file on your device.</p></details>
+        <details><summary><span data-t="q3">Can I write the letter in Chinese?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a3">Yes. Choose 中文 or EN at the top to change the letter’s language. The nickname and memory you enter stay in your own words.</p></details>
       </div>
     </section>
   </main>
@@ -112,7 +120,15 @@
   <dialog id="sample-dialog" aria-labelledby="sample-title">
     <button type="button" id="close-sample" class="close" aria-label="Close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <p class="eyebrow rust"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sampleTag">A FICTIONAL SAMPLE</span></p>
-    <h2 id="sample-title" data-t="sampleTitle">A letter for Robin</h2>
+    <h2 id="sample-title" data-t="sampleTitle">A letter for a friend</h2>
+    <label class="field" for="sample-relationship" data-t="sampleRelationship">Choose a sample recipient</label>
+    <select id="sample-relationship">
+      <option value="child" data-t="relChild">My child</option>
+      <option value="partner" data-t="relPartner">My partner</option>
+      <option value="friend" data-t="relFriend" selected>A friend</option>
+      <option value="family" data-t="relFamily">A family member</option>
+      <option value="other" data-t="relOther">Someone else</option>
+    </select>
     <div class="sample-text" id="sample-text"></div>
     <button class="btn red" type="button" id="sample-write"><span data-t="write">Write my letter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
   </dialog>

@@ -23,7 +23,7 @@ body {
 }
 body:has(dialog[open]) { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
-button, input, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .5; }
 button { color: inherit; }
@@ -112,14 +112,15 @@ h3 { font-size: clamp(29px,2.7vw,37px); line-height: 1.15; letter-spacing: -.045
 .stamp .icon { width: 25px; height: 25px; stroke-width: 1.5; }
 .field, legend { display: block; font-size: 14px; font-weight: 700; }
 .field { margin-bottom: 6px; }
-input[type="text"], textarea { width: 100%; padding: 10px 13px; background: #fffefa; border: 1px solid #bbbcae; border-radius: 5px; display: block; color: var(--ink); line-height: 1.55; font-size: 16px; }
-input[type="text"] { min-height: 44px; }
+input[type="text"], select, textarea { width: 100%; padding: 10px 13px; background: #fffefa; border: 1px solid #bbbcae; border-radius: 5px; display: block; color: var(--ink); line-height: 1.55; font-size: 16px; }
+input[type="text"], select { min-height: 44px; }
+select { max-width: 100%; cursor: pointer; }
 textarea { resize: vertical; }
 input::placeholder, textarea::placeholder { color: #73796d; }
-input:focus-visible, textarea:focus-visible { border-color: var(--pine); outline: 2px solid var(--pine); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--pine); outline: 2px solid var(--pine); outline-offset: 2px; }
 [aria-invalid="true"] { border-color: var(--red) !important; }
 input[type="checkbox"][aria-invalid="true"] { outline: 2px solid var(--red); outline-offset: 1px; }
-input + .error + .field { margin-top: 17px; }
+input + .error + .field, select + .field { margin-top: 17px; }
 .hint, .error { margin-top: 6px; font-size: 12px; line-height: 1.55; color: var(--muted); }
 .error { font-weight: 650; color: #9c3126; }
 .focus-group { padding: 0; margin: 20px 0; border: 0; }
@@ -153,6 +154,7 @@ dialog h2 { font-size: clamp(30px,4vw,43px); margin: 14px 0; }
 .close { position: absolute; right: 11px; top: 10px; display: grid; place-items: center; border: 0; width: 40px; height: 40px; border-radius: 50%; background: transparent; }
 .close:hover { background: #eeeadf; }
 .sample-text { white-space: pre-line; font: 16px/1.65 var(--serif); margin-bottom: 22px; }
+#sample-relationship { margin-bottom: 18px; }
 noscript p { padding: 10px 20px; text-align: center; }
 
 :lang(zh-CN) h1 { font-size: clamp(49px, 4.6vw, 69px); line-height: 1.12; letter-spacing: -.055em; }
