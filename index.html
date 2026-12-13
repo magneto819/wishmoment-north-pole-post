@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#173e35">
-  <meta name="description" content="Write a free Christmas letter in English or Chinese for a friend, partner, child or someone else you love. Edit and save it in your browser.">
-  <title>North Pole Post · Personalized Christmas letters</title>
+  <meta name="description" content="Make a free illustrated Christmas postcard in English or Chinese. Add a personal memory, edit your message and save a PNG to share.">
+  <title>North Pole Post · Personalized Christmas postcards</title>
   <link rel="icon" href="./assets/postmark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./app.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./app.js?v=3" type="module"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,12 +24,12 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="snow" viewBox="0 0 32 32"><path d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4m-8 22 4-4 4 4M5 14l5-1-1-5m14 16-1-5 5-1M9 24l1-5-5-1m22-4-5-1 1-5"/></symbol>
   </svg>
-  <a class="skip" href="#write" data-t="skip">Skip to letter builder</a>
+  <a class="skip" href="#write" data-t="skip">Skip to postcard maker</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top"><img width="38" height="38" src="./assets/postmark.svg" alt=""><span>North Pole Post</span></a>
       <nav aria-label="Main navigation" data-label="nav">
-        <a href="#write" data-t="navWrite">Write a letter</a>
+        <a href="#write" data-t="navWrite">Make a postcard</a>
         <a href="#questions" data-t="navFaq">FAQ</a>
         <div class="languages" aria-label="Language" data-label="language" role="group">
           <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
@@ -43,12 +43,12 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow gold"><svg class="icon solid" aria-hidden="true"><use href="#star"/></svg><span data-t="edition">CHRISTMAS LETTER STUDIO</span></p>
-          <h1 id="hero-title"><span data-t="hero1">Christmas,</span><br><em data-t="hero2">in your words.</em></h1>
-          <p class="intro" data-t="intro">A rainy walk with your partner. A joke only your oldest friend gets. Your child’s first bike ride. Pick a memory and write a Christmas letter around it.</p>
+          <p class="eyebrow gold"><svg class="icon solid" aria-hidden="true"><use href="#star"/></svg><span data-t="edition">CHRISTMAS POSTCARD STUDIO</span></p>
+          <h1 id="hero-title"><span data-t="hero1">Christmas,</span><br><em data-t="hero2">by postcard.</em></h1>
+          <p class="intro" data-t="intro">A rainy walk together. A joke only your oldest friend gets. Put a memory on an illustrated Christmas postcard and send it to the person who shared it.</p>
           <div class="hero-actions">
-            <a class="btn red" href="#write"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg><span data-t="write">Write my letter</span></a>
-            <button class="sample-link" id="open-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sample">Read a sample</span></button>
+            <a class="btn red" href="#write"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg><span data-t="write">Make my postcard</span></a>
+            <button class="sample-link" id="open-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sample">See a sample</span></button>
           </div>
         </div>
         <figure class="postcard">
@@ -62,12 +62,12 @@
         <div class="studio-intro">
           <p class="eyebrow rust"><span class="rule"></span><span data-t="stationery">THE WRITING DESK</span></p>
           <h2 id="write-title" data-t="writeTitle">Make it personal.</h2>
-          <p data-t="writeDesc">Choose who you’re writing to and share one memory. Children get a letter from Santa. For everyone else, the letter comes from you.</p>
+          <p data-t="writeDesc">Choose who the postcard is for and add one memory. Edit the message, then save the picture to share. Children’s cards come from Santa. All others come from you.</p>
           <p class="private"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-t="private">Your details stay in this browser tab.</span></p>
         </div>
         <div class="paper">
           <div class="paper-heading">
-            <div><p class="paper-label" data-t="postOffice">NORTH POLE POST OFFICE</p><h3 id="form-title" data-t="details">Letter details</h3></div>
+            <div><p class="paper-label" data-t="postOffice">NORTH POLE POST OFFICE</p><h3 id="form-title" data-t="details">Postcard details</h3></div>
             <div class="stamp" aria-hidden="true"><svg class="icon"><use href="#snow"/></svg></div>
           </div>
           <form id="letter-form" novalidate autocomplete="off" spellcheck="false" aria-labelledby="form-title">
@@ -96,31 +96,43 @@
             </fieldset>
             <label class="adult"><input type="checkbox" id="adult" required aria-describedby="adult-error"><span data-t="adult">I’m an adult and have permission to use these details.</span></label>
             <p class="error" id="adult-error" hidden></p>
-            <button type="submit" class="btn green"><span data-t="preview">Preview my letter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="submit" class="btn green"><span data-t="preview">Preview my postcard</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </form>
           <section id="result" hidden aria-labelledby="form-title">
-            <label class="field" for="letter-text" data-t="editLabel">Your letter, ready to edit</label>
-            <textarea id="letter-text" rows="12" dir="auto" autocomplete="off" spellcheck="false"></textarea>
-            <div class="result-actions"><button type="button" class="btn green" id="download" data-t="download">Save letter (.txt)</button><button type="button" class="text-btn" id="edit-details" data-t="back">Edit details</button></div>
+            <canvas class="card-preview" id="card-canvas" role="img" aria-label="Your illustrated Christmas postcard"></canvas>
+            <label class="field" for="card-message" data-t="cardMessage">Edit your postcard message</label>
+            <textarea id="card-message" rows="4" dir="auto" aria-describedby="card-note" autocomplete="off" spellcheck="false"></textarea>
+            <p id="card-note" class="hint" role="status"></p>
+            <div class="result-actions">
+              <button type="button" class="btn green" id="download-card" data-t="downloadCard">Save postcard (.png)</button>
+              <button type="button" class="btn outlined" id="share-card" data-t="shareCard" hidden>Share postcard</button>
+              <button type="button" class="text-btn" id="edit-details" data-t="back">Edit details</button>
+            </div>
             <p class="hint" id="result-status" role="status"></p>
+            <details id="long-letter">
+              <summary><span data-t="longLetter">Open the full letter</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <label class="field" for="letter-text" data-t="editLabel">Edit your letter</label>
+              <textarea id="letter-text" rows="8" dir="auto" autocomplete="off" spellcheck="false"></textarea>
+              <button type="button" class="text-btn" id="download" data-t="download">Save letter (.txt)</button>
+            </details>
           </section>
         </div>
       </div>
     </section>
     <section class="questions wrap" id="questions" aria-labelledby="faq-title">
-      <h2 id="faq-title" data-t="questions">About your letter</h2>
+      <h2 id="faq-title" data-t="questions">About your postcard</h2>
       <div class="faqs">
-        <details><summary><span data-t="q1">What can I make here?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a1">This free preview creates an editable Christmas letter using a local template. You can save the text. Video and paid orders are not available in this edition.</p></details>
-        <details><summary><span data-t="q2">Where do the details I enter go?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a2">The nickname, story and letter stay in this tab. Refreshing or closing it clears them. Saving a letter puts a text file on your device.</p></details>
-        <details><summary><span data-t="q3">Can I write the letter in Chinese?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a3">Yes. Choose 中文 or EN at the top to change the letter’s language. The nickname and memory you enter stay in your own words.</p></details>
+        <details><summary><span data-t="q1">What can I make here?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a1">Make a free illustrated Christmas postcard with a personal message. Save the PNG and send it in a message or email. You can also edit a longer letter and save it as a text file.</p></details>
+        <details><summary><span data-t="q2">Where do the details I enter go?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a2">Your details and drafts stay in this tab. Refreshing or closing it clears them. Any files you choose to save stay on your device, ready for you to share.</p></details>
+        <details><summary><span data-t="q3">Can I make a postcard in Chinese?</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary><p data-t="a3">Yes. Choose 中文 or EN at the top to change the postcard’s language. The name and memory you enter stay in your own words.</p></details>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span class="brand"><img width="29" height="29" src="./assets/postmark.svg" alt="">North Pole Post</span><span data-t="foot">A Christmas letter experience by WishMoment</span></div></footer>
+  <footer><div class="wrap"><span class="brand"><img width="29" height="29" src="./assets/postmark.svg" alt="">North Pole Post</span><span data-t="foot">Christmas postcards by WishMoment</span></div></footer>
   <dialog id="sample-dialog" aria-labelledby="sample-title">
     <button type="button" id="close-sample" class="close" aria-label="Close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-    <p class="eyebrow rust"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sampleTag">A FICTIONAL SAMPLE</span></p>
-    <h2 id="sample-title" data-t="sampleTitle">A letter for a friend</h2>
+    <p class="eyebrow rust"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-t="sampleTag">SAMPLE POSTCARD</span></p>
+    <h2 id="sample-title" data-t="sampleTitle">A postcard for a friend</h2>
     <label class="field" for="sample-relationship" data-t="sampleRelationship">Choose a sample recipient</label>
     <select id="sample-relationship">
       <option value="child" data-t="relChild">My child</option>
@@ -129,9 +141,14 @@
       <option value="family" data-t="relFamily">A family member</option>
       <option value="other" data-t="relOther">Someone else</option>
     </select>
-    <div class="sample-text" id="sample-text"></div>
-    <button class="btn red" type="button" id="sample-write"><span data-t="write">Write my letter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <canvas class="card-preview" id="sample-card" role="img" aria-label="Example Christmas postcard" aria-describedby="sample-text"></canvas>
+    <div id="sample-text" hidden></div>
+    <div class="sample-actions">
+      <button class="btn red" type="button" id="sample-write"><span data-t="write">Make my postcard</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="text-btn" type="button" id="download-sample" data-t="downloadSample">Download sample PNG</button>
+    </div>
+    <p class="hint" id="sample-status" role="status"></p>
   </dialog>
-  <noscript><p lang="zh-CN">请启用 JavaScript 以在浏览器内预览祝福台词。</p><p lang="en">Enable JavaScript to preview your letter in this browser.</p></noscript>
+  <noscript><p lang="zh-CN">请启用 JavaScript 以在浏览器内制作圣诞明信片。</p><p lang="en">Enable JavaScript to make your Christmas postcard in this browser.</p></noscript>
 </body>
 </html>

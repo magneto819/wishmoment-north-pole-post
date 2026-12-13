@@ -135,8 +135,17 @@ legend { padding: 0; margin-bottom: 8px; }
 form .green { margin-top: 20px; }
 .result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
 .text-btn { color: var(--pine); }
+.outlined { border: 1px solid #a8b1a2; color: var(--pine); background: transparent; }
+.outlined:hover { background: #f0f1e5; }
+.card-preview {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 650px; max-height: min(650px, 75dvh);
+  margin: 0 auto 22px; background: #f6ecd3; box-shadow: 0 3px 12px #3c322129, 0 0 0 1px #d0c5ad;
+}
+#card-message { font-family: var(--serif); line-height: 1.65; }
 #letter-text { font: 17px/1.72 var(--serif); }
-#result-status:empty { margin: 0; }
+#long-letter { margin-top: 22px; border-top: 1px solid var(--line); }
+#long-letter #download { margin-block: 6px; }
+#card-note:empty, #result-status:empty, #sample-status:empty { margin: 0; }
 .questions { display: grid; grid-template-columns: minmax(0,.76fr) minmax(0,1.28fr); gap: clamp(44px,7.5vw,105px); padding-block: 58px; }
 .questions h2 { font-size: clamp(32px,3vw,41px); }
 details { border-bottom: 1px solid var(--line); }
@@ -153,7 +162,8 @@ dialog::backdrop { background: #09271fc2; }
 dialog h2 { font-size: clamp(30px,4vw,43px); margin: 14px 0; }
 .close { position: absolute; right: 11px; top: 10px; display: grid; place-items: center; border: 0; width: 40px; height: 40px; border-radius: 50%; background: transparent; }
 .close:hover { background: #eeeadf; }
-.sample-text { white-space: pre-line; font: 16px/1.65 var(--serif); margin-bottom: 22px; }
+#sample-card { max-height: 460px; max-height: min(460px, 46dvh); margin-bottom: 20px; }
+.sample-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
 #sample-relationship { margin-bottom: 18px; }
 noscript p { padding: 10px 20px; text-align: center; }
 

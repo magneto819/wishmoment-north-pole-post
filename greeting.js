@@ -4,6 +4,7 @@ const messages = {
     story: '请用 10 到 300 个字写下一件想放进信里的事。',
     focus: '请从现有选项里选择一种祝福。',
     relationship: '请选择你和收信人的关系。',
+    santaCardClosing: '从北极寄来一个大大的拥抱！\n圣诞老人',
     letters: {
       partner: {
         opening: '今年写圣诞信，想到你的时候，有一段记忆一下就清楚了。我想把它留在这里。',
@@ -40,6 +41,7 @@ const messages = {
     story: 'Tell us about one moment in 10 to 300 characters.',
     focus: 'Choose one of the wishes listed.',
     relationship: 'Choose your relationship to the recipient.',
+    santaCardClosing: 'With a big hug from the North Pole,\nSanta',
     letters: {
       partner: {
         opening: 'Of all the things I could put in your Christmas card, I keep coming back to this moment.',
@@ -77,8 +79,12 @@ const segmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
   : null;
 
-function lengthOf(text) {
-  return segmenter ? Array.from(segmenter.segment(text)).length : Array.from(text).length;
+export function countCharacters(text) {
+  const characters = segmenter ? segmenter.segment(text)
+    : text.matchAll(/(?:\p{Regional_Indicator}{2}|[\s\S])(?:[\p{M}\p{Emoji_Modifier}\u{E0020}-\u{E007F}]|\u200D[\s\S])*/gu);
+  let count = 0;
+  for (const _character of characters) count++;
+  return count;
 }
 
 function trimmed(value) {
@@ -94,9 +100,9 @@ export function validateGreeting({ name, story, focus = '', relationship = 'chil
   const errors = {};
   const nickname = trimmed(name);
   const moment = trimmed(story);
-  const storyLength = lengthOf(moment);
+  const storyLength = countCharacters(moment);
 
-  if (!nickname || lengthOf(nickname) > 40 || /[\u0000-\u001f\u007f-\u009f]/u.test(nickname)) {
+  if (!nickname || countCharacters(nickname) > 40 || /[\u0000-\u001f\u007f-\u009f]/u.test(nickname)) {
     errors.name = copy.name;
   }
   if (storyLength < 10 || storyLength > 300 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(moment)) {
@@ -109,6 +115,16 @@ export function validateGreeting({ name, story, focus = '', relationship = 'chil
     errors.relationship = copy.relationship;
   }
   return errors;
+}
+
+export function makeCardMessage({ story, focus = '', relationship = 'child' }, lang) {
+  const copy = messages[lang === 'zh' ? 'zh' : 'en'];
+  const personal = hasOption(copy.letters, relationship);
+  const closing = personal ? copy.letters[relationship].closing : copy.santaCardClosing;
+  const wishes = personal ? copy.personalWishes : copy.wishes;
+  let wish = focus && hasOption(wishes, focus) ? wishes[focus] : '';
+  if (lang === 'zh' && relationship === 'other') wish = wish.replaceAll('你', '您');
+  return [trimmed(story), wish, closing].filter(Boolean).join('\n\n');
 }
 
 export function makeGreeting({ name, story, focus = '', relationship = 'child' }, lang) {

@@ -1,35 +1,42 @@
-import { makeGreeting, validateGreeting } from './greeting.js?v=2';
+import { countCharacters, makeCardMessage, makeGreeting, validateGreeting } from './greeting.js?v=3';
+import { drawPostcard } from './postcard.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const form = $('letter-form');
 const result = $('result');
 const editor = $('letter-text');
+const cardEditor = $('card-message');
 const dialog = $('sample-dialog');
 const controls = { name: $('child'), story: $('story'), adult: $('adult') };
 const zh = {
-  skip: '跳到写信区', nav: '主导航', navWrite: '写封信', navFaq: '常见问题', language: '语言',
-  edition: '圣诞祝福 · 台词体验', hero1: '今年的圣诞，', hero2: '有一封你的信。',
-  intro: '和伴侣一起躲过的一场雨，老朋友掰给你的半块巧克力，孩子第一次骑到巷口的背影。把只属于你们的故事写进一封圣诞信。',
-  write: '写一封专属来信', sample: '读一封示例来信', cap: '圣诞老人的书桌', scene: '雪林旁的北极小屋里，圣诞老人手捧一封信。',
-  stationery: '北极写信台', writeTitle: '从一件小事写起。', writeDesc: '选一个你想写信的人，记下今年的一个瞬间。给伴侣、朋友或家人，用你自己的口吻；写给孩子，则由圣诞老人来讲。你可以在预览里改每一句话。',
-  private: '填写的内容只保留在当前浏览器标签页。', postOffice: '北极邮政 · 圣诞来信', details: '来信资料',
-  relationship: '这封信写给谁？', sampleRelationship: '选择示例收件人', relChild: '孩子', relPartner: '伴侣', relFriend: '朋友', relFamily: '家人', relOther: '其他人',
+  skip: '跳到明信片制作区', nav: '主导航', navWrite: '做张明信片', navFaq: '常见问题', language: '语言',
+  edition: '北极邮局 · 圣诞明信片', hero1: '这个圣诞，', hero2: '寄你一张明信片。',
+  intro: '和伴侣一起躲过的一场雨，老朋友掰给你的半块巧克力。把那个瞬间印在圣诞插画旁，存成图片，发给你想到的人。',
+  write: '制作我的明信片', sample: '看明信片示例', cap: '圣诞老人的书桌', scene: '雪林旁的北极小屋里，圣诞老人手捧一封信。',
+  stationery: '北极写信台', writeTitle: '把回忆印上去。', writeDesc: '选好收件人，写下一件你记得的小事。你可以在预览里修改祝福，然后把印有称呼和祝福的整张明信片下载为 PNG。',
+  private: '填写的内容只保留在当前浏览器标签页。', postOffice: '北极邮政 · 圣诞明信片', details: '明信片资料',
+  relationship: '这张卡片送给谁？', sampleRelationship: '选择示例收件人', relChild: '孩子', relPartner: '伴侣', relFriend: '朋友', relFamily: '家人', relOther: '其他人',
   name: '你怎么称呼对方？', story: '你还记得的一个瞬间',
   hint: '10–300 个字。请略去全名、住址等私人信息。', focus: '想送给对方的祝愿', optional: '（选填）',
-  courage: '勇气', kindness: '善意', curiosity: '好奇心', adult: '我是成年人，并有权使用这些资料。', preview: '预览专属来信',
-  editLabel: '可以直接修改以下台词', download: '保存信件（.txt）', back: '返回修改资料',
-  questions: '关于写信', q1: '体验版可以制作什么？', a1: '你可以免费写一封给伴侣、朋友、家人、孩子或其他人的圣诞祝福信。体验版使用浏览器里的模板，支持预览、编辑和下载文字，暂不收款或制作视频。',
-  q2: '填写的资料会保存在哪里？', a2: '称呼、故事和信件都保留在当前标签页内。刷新或关闭页面会清空这些内容。点击保存后，文本文件会下载到你的设备。',
-  q3: '可以写英文信吗？', a3: '可以。点击页面顶部的 EN 或 中文，就能切换界面和信件语言。你填写的称呼和故事会保留原文。',
-  foot: 'WishMoment 圣诞祝福台词体验', close: '关闭示例', sampleTag: '虚构故事 · 示例来信'
+  courage: '勇气', kindness: '善意', curiosity: '好奇心', adult: '我是成年人，并有权使用这些资料。', preview: '生成明信片',
+  cardMessage: '卡片上的祝福（可编辑）', downloadCard: '下载明信片 PNG', shareCard: '分享图片', downloadSample: '下载示例 PNG',
+  longLetter: '查看或保存完整长信', editLabel: '长信正文（可编辑）', download: '保存长信 TXT', back: '返回修改资料',
+  questions: '关于明信片', q1: '生成后怎么发给对方？', a1: '点击「下载明信片 PNG」，就能把保存的图片发到聊天或邮件。支持文件分享的浏览器还会显示「分享图片」。需要更长的祝福时，可以展开完整长信并保存文字。',
+  q2: '填写的资料会保存在哪里？', a2: '称呼、故事和卡片在当前浏览器里处理。刷新或关闭页面会清空草稿。你下载的图片或长信会保存在设备上。',
+  q3: '可以制作英文明信片吗？', a3: '可以。点击顶部的 EN 或 中文即可切换。卡片上的节日问候会相应切换，你填写的称呼和故事保留原文。',
+  foot: 'WishMoment 圣诞明信片', close: '关闭示例', sampleTag: '虚构故事 · 示例明信片'
 };
 
 const messages = {
   en: { title: document.title, description: document.querySelector('meta[name="description"]').content,
-    result: 'Your Christmas letter', adultError: 'Please confirm you’re an adult with permission to use these details.',
-    saved: 'Your text file is ready to save.', filename: 'Christmas-letter.txt' },
-  zh: { title: '北极邮局 · 写给你的圣诞信', description: '写一封给伴侣、朋友、家人或孩子的中英文圣诞信。把你们的回忆写进祝福，在浏览器里预览、编辑和保存。',
-    result: '你的圣诞来信', adultError: '请先确认你是成年人，并有权使用这些资料。', saved: '信件文本已准备好下载。', filename: '圣诞来信.txt' }
+    result: 'Your Christmas postcard', adultError: 'Please confirm you’re an adult with permission to use these details.',
+    saved: 'Your text file is ready to save.', filename: 'Christmas-letter.txt', imageFile: 'Christmas-postcard.png',
+    preparing: 'Preparing your postcard…', limit: 'Enter a message of 1–500 characters.', layoutError: 'Try a shorter message or fewer line breaks to fit the postcard.',
+    imageError: 'The image could not be prepared. Select download to try again.', downloaded: 'Your PNG is ready to save and send.', shareError: 'Download the PNG to share it from your device.' },
+  zh: { title: '北极邮局 · 你的圣诞明信片', description: '把送给伴侣、朋友、家人或孩子的祝福印成中英文圣诞明信片，免费下载 PNG 图片。',
+    result: '你的圣诞明信片', adultError: '请先确认你是成年人，并有权使用这些资料。', saved: '长信文本已准备好下载。', filename: '圣诞来信.txt', imageFile: '圣诞明信片.png',
+    preparing: '正在制作明信片…', limit: '请输入 1 到 500 个字的祝福语。', layoutError: '请缩短祝福语或减少换行，让文字能完整印在卡片上。',
+    imageError: '图片未能生成。点击下载按钮可重试。', downloaded: 'PNG 图片已准备好，可以保存后发送。', shareError: '请下载 PNG，再从设备分享图片。' }
 };
 
 const localized = [];
@@ -62,8 +69,71 @@ let focus = '';
 let validated = false;
 let previousDetails = '';
 let drafts = {};
+const personalCard = { canvas: $('card-canvas'), save: $('download-card'), note: $('card-note'), revision: 0 };
+const sampleCard = { canvas: $('sample-card'), save: $('download-sample'), note: $('sample-status'), revision: 0 };
+let illustration;
 form.reset();
 editor.value = '';
+cardEditor.value = '';
+
+function getIllustration() {
+  if (!illustration) {
+    illustration = new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('Image unavailable'));
+      image.src = new URL('./assets/north-pole.webp', import.meta.url).href;
+    }).catch(error => {
+      illustration = undefined;
+      throw error;
+    });
+  }
+  return illustration;
+}
+
+async function paint(view, name, message) {
+  const revision = ++view.revision;
+  const isPersonal = view === personalCard;
+  const copy = messages[language];
+  view.blob = null;
+  view.save.disabled = true;
+  if (isPersonal) {
+    $('share-card').hidden = true;
+    $('result-status').textContent = '';
+  }
+  const length = countCharacters(message);
+  const valid = Boolean(message.trim()) && length <= 500;
+  if (isPersonal) cardEditor.setAttribute('aria-invalid', String(!valid));
+  if (!valid) {
+    view.canvas.hidden = true;
+    view.note.textContent = copy.limit;
+    return;
+  }
+  view.note.textContent = copy.preparing;
+  try {
+    const image = await getIllustration();
+    if (revision !== view.revision) return;
+    drawPostcard(view.canvas, image, { name, message, language });
+    view.canvas.hidden = false;
+    view.canvas.setAttribute('aria-label', (language === 'zh' ? '圣诞明信片：' : 'Christmas postcard: ') + name + '\n' + message);
+    const blob = await new Promise(resolve => view.canvas.toBlob(resolve, 'image/png'));
+    if (revision !== view.revision) return;
+    if (!blob) throw new Error('PNG encoding failed');
+    view.blob = blob;
+    view.save.disabled = false;
+    view.note.textContent = isPersonal ? length + ' / 500' : '';
+    if (isPersonal && typeof File === 'function' && navigator.share && navigator.canShare) {
+      const files = [new File([blob], copy.imageFile, { type: 'image/png' })];
+      try { $('share-card').hidden = !navigator.canShare({ files }); } catch { /* Download stays available. */ }
+    }
+  } catch (error) {
+    if (revision !== view.revision) return;
+    view.canvas.hidden = true;
+    const layoutError = error instanceof RangeError;
+    view.note.textContent = layoutError ? copy.layoutError : copy.imageError;
+    view.save.disabled = layoutError;
+  }
+}
 
 function details() {
   return { name: controls.name.value.trim(), story: controls.story.value.trim(), relationship: $('relationship').value, focus };
@@ -84,8 +154,10 @@ function updatePrompts() {
 function updateSample() {
   const relationship = $('sample-relationship').value;
   const example = samples[language][relationship];
-  $('sample-title').textContent = language === 'zh' ? '一封写给' + example.name + '的信' : 'A letter for ' + example.name;
-  $('sample-text').textContent = makeGreeting({ ...example, relationship }, language);
+  $('sample-title').textContent = language === 'zh' ? '送给' + example.name + '的明信片' : 'A postcard for ' + example.name;
+  const message = makeCardMessage({ ...example, relationship }, language);
+  $('sample-text').textContent = message;
+  if (dialog.open) return paint(sampleCard, example.name, message);
 }
 
 function showErrors() {
@@ -101,13 +173,20 @@ function showErrors() {
 }
 
 function renderEditor() {
-  editor.value = drafts[language] ?? makeGreeting(details(), language);
+  const draft = details();
+  editor.value = drafts[language]?.letter ?? makeGreeting(draft, language);
+  cardEditor.value = drafts[language]?.card ?? makeCardMessage(draft, language);
   $('download').disabled = !editor.value.trim();
+  paint(personalCard, draft.name, cardEditor.value);
+}
+
+function saveDraft() {
+  drafts[language] = { letter: editor.value, card: cardEditor.value };
 }
 
 function switchLanguage(next) {
   if (language === next) return;
-  if (!result.hidden && language) drafts[language] = editor.value;
+  if (!result.hidden && language) saveDraft();
   language = next;
   const copy = messages[language];
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en-US';
@@ -160,21 +239,25 @@ form.addEventListener('submit', (event) => {
   const current = JSON.stringify(details());
   if (current !== previousDetails) drafts = {};
   previousDetails = current;
-  renderEditor();
   form.hidden = true;
   result.hidden = false;
+  $('long-letter').open = false;
+  renderEditor();
   $('form-title').textContent = messages[language].result;
   $('result-status').textContent = '';
-  editor.focus();
+  $('form-title').tabIndex = -1;
+  $('form-title').focus();
 });
 
+cardEditor.addEventListener('input', () => paint(personalCard, details().name, cardEditor.value));
 editor.addEventListener('input', () => {
-  drafts[language] = editor.value;
   $('download').disabled = !editor.value.trim();
   $('result-status').textContent = '';
 });
 function showForm() {
-  drafts[language] = editor.value;
+  saveDraft();
+  personalCard.revision++;
+  personalCard.blob = null;
   result.hidden = true;
   form.hidden = false;
   $('form-title').textContent = language === 'zh' ? zh.details : englishHeading;
@@ -183,23 +266,49 @@ $('edit-details').addEventListener('click', () => {
   showForm();
   $('relationship').focus();
 });
-$('download').addEventListener('click', () => {
-  if (!editor.value.trim()) return;
-  const url = URL.createObjectURL(new Blob(['\uFEFF', editor.value], { type: 'text/plain;charset=utf-8' }));
+function saveFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = messages[language].filename;
+  link.download = filename;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+$('download').addEventListener('click', () => {
+  if (!editor.value.trim()) return;
+  saveFile(new Blob(['\uFEFF', editor.value], { type: 'text/plain;charset=utf-8' }), messages[language].filename);
   $('result-status').textContent = messages[language].saved;
+});
+
+for (const view of [personalCard, sampleCard]) {
+  view.save.addEventListener('click', async () => {
+    if (!view.blob) {
+      if (view === personalCard) await paint(view, details().name, cardEditor.value);
+      else await updateSample();
+    }
+    if (!view.blob) return;
+    saveFile(view.blob, messages[language].imageFile);
+    (view === personalCard ? $('result-status') : view.note).textContent = messages[language].downloaded;
+  });
+}
+
+$('share-card').addEventListener('click', async () => {
+  if (!personalCard.blob) return;
+  const file = new File([personalCard.blob], messages[language].imageFile, { type: 'image/png' });
+  try {
+    await navigator.share({ files: [file] });
+  } catch (error) {
+    if (error.name !== 'AbortError') $('result-status').textContent = messages[language].shareError;
+  }
 });
 
 $('open-sample').addEventListener('click', () => {
   $('sample-relationship').value = $('relationship').value;
-  updateSample();
   dialog.showModal();
+  updateSample();
 });
 $('close-sample').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => {
